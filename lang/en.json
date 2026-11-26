@@ -1,0 +1,73 @@
+{
+  "AANEL": {
+    "Armazenar": "Store a spell in the ring",
+    "Descartar": "Remove from the ring without casting",
+    "Marcar": "This item stores spells",
+    "Desmarcar": "This item doesn't store spells",
+    "DesmarcarAviso": "The spells stored in this item will be lost. Continue?",
+    "NaoSintonizado": "attune to use",
+    "SintonizeDica": "Attune to the ring to cast its stored spells.",
+    "NadaGuardadoFicha": "No spells stored. Click + or drag a spell here.",
+    "CapacidadeFicha": "{ocupado} of {total} levels used",
+    "Capacidade": "Capacity",
+    "CapacidadeDica": "Each spell takes up the level it was stored at; spells from 1st to level {max}.",
+    "Livres": "{livre} of {total} levels free",
+    "NadaGuardado": "The ring is empty.",
+    "Conjurador": "Original caster",
+    "Manual": "Other (fill in manually)",
+    "CD": "DC",
+    "Ataque": "Attack",
+    "Atributo": "Ability",
+    "Buscar": "Search spells…",
+    "SoFicha": "Only spells on the caster's sheet",
+    "Magias": "Allowed spells",
+    "Mundo": "World",
+    "Nivel": "Level",
+    "Guardar": "Store",
+    "NenhumaEscolhida": "Pick a spell from the list.",
+    "SemEspacoCurto": "not enough room in the ring",
+    "NadaAchado": "No spells found.",
+    "Mais": "and {n} more… refine the search.",
+    "Buscador": {
+      "Titulo": "Store a spell — {anel}",
+      "Mundo": "World"
+    },
+    "Aviso": {
+      "SemPermissao": "You don't own this item.",
+      "NaoEMagia": "That isn't a spell.",
+      "NivelInvalido": "The ring only stores spells from 1st to level {max}.",
+      "SemEspaco": "Doesn't fit: the ring has only {livre} level(s) free.",
+      "Guardada": "{magia} stored in {anel}.",
+      "Gasta": "{magia} was cast and left {anel}.",
+      "Cheio": "This item already holds {n} spell(s), the maximum."
+    },
+    "Idioma": {
+      "auto": "Follow Foundry"
+    },
+    "Config": {
+      "Idioma": "Module language",
+      "IdiomaDica": "Language for this module's windows, messages and settings. \"Follow Foundry\" uses Foundry's language."
+    },
+    "NoAnel": "Stored in this item",
+    "LivresDe": "of {total} levels free",
+    "Kicker": "Store a spell",
+    "NotaCapacidade": "holds {total} levels, up to {max}",
+    "NotaUma": "holds 1 spell, up to level {max}",
+    "Configurar": "Configure spell storing",
+    "ConfigTitulo": "Spell storing — {item}",
+    "ConfigReconhecido": "This item was recognized automatically. You can change its capacity or turn it off.",
+    "ConfigManual": "Turn this on so the item stores spells, like a Ring of Spell Storing.",
+    "ConfigCapacidade": "Capacity (total spell levels)",
+    "ConfigCapacidadeDica": "A Ring of Spell Storing holds 5.",
+    "ConfigNivelMax": "Highest spell level",
+    "ConfigMaxMagias": "Spell limit",
+    "ConfigMaxMagiasDica": "0 = no limit. A Shield Guardian's amulet holds 1.",
+    "Salvar": "Save",
+    "Assinatura": {
+      "tagline": "New Foundry modules every month.",
+      "cta": "Support on Patreon",
+      "by": "by Arcano Lab"
+    },
+    "CirculoCurto": "Lv {n}"
+  }
+}

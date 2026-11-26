@@ -1,0 +1,73 @@
+{
+  "AANEL": {
+    "Armazenar": "Guardar magia no anel",
+    "Descartar": "Tirar do anel sem conjurar",
+    "Marcar": "Este item guarda magias",
+    "Desmarcar": "Este item não guarda magias",
+    "DesmarcarAviso": "As magias guardadas neste item serão perdidas. Continuar?",
+    "NaoSintonizado": "sintonize para usar",
+    "SintonizeDica": "Sintonize o anel para conjurar as magias guardadas.",
+    "NadaGuardadoFicha": "Nenhuma magia guardada. Clique em + ou arraste uma magia para cá.",
+    "CapacidadeFicha": "{ocupado} de {total} níveis ocupados",
+    "Capacidade": "Capacidade",
+    "CapacidadeDica": "Cada magia ocupa o círculo em que foi guardada; cada uma vai do 1º ao {max}º círculo.",
+    "Livres": "{livre} de {total} níveis livres",
+    "NadaGuardado": "O anel está vazio.",
+    "Conjurador": "Conjurador original",
+    "Manual": "Outro (preencher à mão)",
+    "CD": "CD",
+    "Ataque": "Ataque",
+    "Atributo": "Atributo",
+    "Buscar": "Buscar magia…",
+    "SoFicha": "Só magias da ficha do conjurador",
+    "Magias": "Magias permitidas",
+    "Mundo": "Mundo",
+    "Nivel": "Círculo",
+    "Guardar": "Guardar",
+    "NenhumaEscolhida": "Escolha uma magia na lista.",
+    "SemEspacoCurto": "sem espaço no anel",
+    "NadaAchado": "Nenhuma magia encontrada.",
+    "Mais": "e mais {n}… refine a busca.",
+    "Buscador": {
+      "Titulo": "Guardar magia — {anel}",
+      "Mundo": "Mundo"
+    },
+    "Aviso": {
+      "SemPermissao": "Você não é dono deste item.",
+      "NaoEMagia": "Isso não é uma magia.",
+      "NivelInvalido": "O anel só guarda magias do 1º ao {max}º círculo.",
+      "SemEspaco": "Não cabe: o anel tem só {livre} nível(is) livre(s).",
+      "Guardada": "{magia} guardada em {anel}.",
+      "Gasta": "{magia} foi gasta e saiu de {anel}.",
+      "Cheio": "Este item já guarda {n} magia(s), o máximo."
+    },
+    "Idioma": {
+      "auto": "Seguir o Foundry"
+    },
+    "Config": {
+      "Idioma": "Idioma do módulo",
+      "IdiomaDica": "Idioma das janelas, mensagens e configurações deste módulo. \"Seguir o Foundry\" usa o idioma do Foundry."
+    },
+    "NoAnel": "Guardadas no item",
+    "LivresDe": "de {total} círculos livres",
+    "Kicker": "Guardar uma magia",
+    "NotaCapacidade": "cabem {total} círculos, até o {max}º",
+    "NotaUma": "cabe 1 magia, até o {max}º círculo",
+    "Configurar": "Configurar armazenamento de magias",
+    "ConfigTitulo": "Armazenar magias — {item}",
+    "ConfigReconhecido": "Este item foi reconhecido sozinho. Você pode mudar a capacidade ou desligar.",
+    "ConfigManual": "Ligue para este item guardar magias, como o Anel de Armazenar Magias.",
+    "ConfigCapacidade": "Capacidade (soma dos círculos)",
+    "ConfigCapacidadeDica": "O Anel de Armazenar Magias guarda 5.",
+    "ConfigNivelMax": "Círculo máximo por magia",
+    "ConfigMaxMagias": "Limite de magias",
+    "ConfigMaxMagiasDica": "0 = sem limite. O Amuleto do Guardião de Escudo guarda 1.",
+    "Salvar": "Salvar",
+    "Assinatura": {
+      "tagline": "Módulos novos para Foundry todo mês.",
+      "cta": "Apoie no Patreon",
+      "by": "por Arcano Lab"
+    },
+    "CirculoCurto": "{n}º"
+  }
+}

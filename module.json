@@ -1,0 +1,49 @@
+{
+  "id": "arcano-anel",
+  "title": "Arcano Rings & Runes",
+  "description": "Arcano Rings & Runes, by Arcano Lab: Ring of Spell Storing for dnd5e. Its own list in the Spells tab, a search window for the allowed spells, the original caster's DC, attack and level, and each stored spell disappears once it's cast. English and Português (Brasil).",
+  "version": "0.2.0",
+  "authors": [
+    {
+      "name": "Arcano Lab",
+      "url": "https://www.patreon.com/arcanolab"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "5.3.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/anel.css"
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "url": "https://github.com/arcanolab/arcano-rings-and-runes",
+  "manifest": "https://github.com/arcanolab/arcano-rings-and-runes/releases/latest/download/module.json",
+  "download": "https://github.com/arcanolab/arcano-rings-and-runes/releases/download/v0.2.0/arcano-rings-and-runes.zip",
+  "bugs": "https://github.com/arcanolab/arcano-rings-and-runes/issues"
+}

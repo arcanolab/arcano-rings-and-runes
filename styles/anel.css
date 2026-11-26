@@ -1,0 +1,417 @@
+/* Arcano Rings & Runes — no estilo do Arcano Lab Hub ("caderno de laboratório").
+ * Tudo fica sob .aanel para não vazar para o resto do Foundry. */
+
+@font-face { font-family: "AANEL Fraunces"; src: url("../fonts/fraunces-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "AANEL Fraunces"; src: url("../fonts/fraunces-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; }
+@font-face { font-family: "AANEL Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "AANEL Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "AANEL Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "AANEL Kalam"; src: url("../fonts/kalam-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+
+.aanel,
+.aanel-secao {
+  --al-bg-deep: #0c0a12;
+  --al-bg-base: #151021;
+  --al-bg-raised: #1c1630;
+  --al-bg-overlay: #251d3b;
+  --al-grid-line: rgba(196, 181, 253, 0.07);
+  --al-margin-line: rgba(226, 184, 92, 0.45);
+  --al-border: #3a3058;
+  --al-border-strong: #6b5e96;
+  --al-text: #ece8f5;
+  --al-text-2: #a39bbf;
+  --al-text-off: #5a5175;
+  --al-violet: #7c4ddb;
+  --al-violet-light: #c4b5fd;
+  --al-violet-muted: rgba(124, 77, 219, 0.16);
+  --al-gold: #e2b85c;
+  --al-gold-light: #f5dc9a;
+  --al-tape: rgba(245, 220, 154, 0.55);
+  --al-paper: #f4efe6;
+  --al-on-paper: #1c1530;
+  --al-danger: #e05c7a;
+  --al-display: "AANEL Fraunces", Georgia, serif;
+  --al-sans: "AANEL Plex Sans", system-ui, sans-serif;
+  --al-mono: "AANEL Plex Mono", Consolas, monospace;
+  --al-hand: "AANEL Kalam", "Segoe Print", cursive;
+}
+.aanel *, .aanel *::before, .aanel *::after { box-sizing: border-box; }
+.aanel h2, .aanel p { margin: 0; border: none; }
+
+/* ==================================================================
+   Janela do buscador
+   ================================================================== */
+.application.aanel-buscador {
+  background: var(--al-bg-base);
+  border: 1.5px solid var(--al-border);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(226, 184, 92, 0.08);
+  color: var(--al-text);
+  overflow: hidden;
+}
+.application.aanel-buscador > .window-header {
+  background: var(--al-bg-deep);
+  border-bottom: 1.5px dashed var(--al-border);
+  color: var(--al-text-2);
+  font: 500 11px/14px var(--al-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0 12px;
+  height: 38px;
+}
+.application.aanel-buscador > .window-header .window-title { font: inherit; }
+.application.aanel-buscador > .window-header .window-icon { color: var(--al-gold); }
+.application.aanel-buscador > .window-content { padding: 0; background: transparent; overflow: hidden; }
+
+.aanel .aanel-corpo {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  height: 100%;
+  min-height: 0;
+  font: 400 13px/20px var(--al-sans);
+  color: var(--al-text);
+}
+
+/* ---------- Barra lateral ---------- */
+.aanel .aanel-lado {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 14px 14px;
+  background: var(--al-bg-deep);
+  border-right: 1.5px dashed var(--al-border);
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--al-border-strong) transparent;
+}
+.aanel .aanel-marca { display: flex; align-items: center; gap: 10px; }
+.aanel .aanel-marca img { width: 40px; height: 40px; border: none; flex: none; }
+.aanel .aanel-wordmark { font: 600 22px/1 var(--al-display); letter-spacing: -0.01em; color: var(--al-text); }
+.aanel .aanel-wordmark em { font-style: italic; color: var(--al-gold); }
+.aanel .aanel-wordmark small {
+  display: block;
+  margin-top: 4px;
+  font: 500 10px/1 var(--al-mono);
+  letter-spacing: 0.22em;
+  color: var(--al-text-2);
+  text-transform: uppercase;
+}
+.aanel .aanel-rotulo {
+  margin-bottom: 8px;
+  font: 500 10.5px/14px var(--al-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--al-text-2);
+}
+.aanel .aanel-bloco {
+  padding: 12px;
+  background: var(--al-bg-raised);
+  border: 1.5px solid var(--al-border);
+  border-radius: 8px;
+}
+.aanel .aanel-pips { display: flex; gap: 6px; flex-wrap: wrap; }
+.aanel .aanel-pip {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--al-gold);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--al-bg-raised);
+}
+.aanel .aanel-pip.cheio { background: var(--al-gold); box-shadow: inset 0 0 0 2px var(--al-bg-raised), 0 0 8px rgba(226, 184, 92, 0.45); }
+.aanel .aanel-capacidade-valor { margin-top: 8px; font: 400 12px/1.3 var(--al-mono); color: var(--al-text-2); }
+.aanel .aanel-capacidade-valor b { color: var(--al-gold-light); font-weight: 500; font-size: 15px; }
+.aanel .aanel-vazio { font: 400 15px/1.3 var(--al-hand); color: var(--al-text-off); transform: rotate(-1.5deg); }
+
+/* Magias guardadas: fichas de papel com fita */
+.aanel ol { list-style: none; margin: 0; padding: 0; }
+.aanel .aanel-guardadas { display: flex; flex-direction: column; gap: 12px; padding-top: 6px; }
+.aanel .aanel-ficha {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 8px 8px 9px;
+  background: var(--al-paper);
+  color: var(--al-on-paper);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.aanel .aanel-ficha:nth-child(odd) { transform: rotate(-0.8deg); }
+.aanel .aanel-ficha:nth-child(even) { transform: rotate(0.6deg); }
+.aanel .aanel-ficha::before {
+  content: "";
+  position: absolute;
+  top: -8px; left: calc(50% - 26px);
+  width: 52px; height: 14px;
+  background: var(--al-tape);
+  transform: rotate(-3deg);
+}
+.aanel .aanel-ficha img { width: 30px; height: 30px; border: none; border-radius: 4px; }
+.aanel .aanel-ficha-texto { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.aanel .aanel-ficha .nome { font: 600 15px/1.1 var(--al-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aanel .aanel-ficha .meta { white-space: nowrap; font: 500 10px/1.4 var(--al-mono); letter-spacing: 0.04em; color: rgba(28, 21, 48, 0.7); }
+.aanel .aanel-ficha .quem { font: 400 13px/1.1 var(--al-hand); color: #5b2bb8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aanel .aanel-descartar {
+  width: 22px; height: 22px; padding: 0;
+  display: grid; place-items: center;
+  background: transparent;
+  border: 1.5px dashed rgba(28, 21, 48, 0.35);
+  border-radius: 2px;
+  color: rgba(28, 21, 48, 0.6);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+.aanel .aanel-descartar:hover { border-style: solid; border-color: var(--al-danger); color: var(--al-danger); box-shadow: none; }
+
+.aanel .aanel-lado-pe { margin-top: auto; padding-top: 12px; border-top: 1.5px dashed var(--al-border); }
+
+/* ---------- Página do caderno ---------- */
+.aanel .aanel-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 20px 22px 16px 86px;
+  background-color: var(--al-bg-base);
+  background-image:
+    linear-gradient(90deg, transparent 61px, var(--al-margin-line) 61px, var(--al-margin-line) 62.5px, transparent 62.5px),
+    linear-gradient(var(--al-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--al-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+.aanel .aanel-cabeca { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex: none; }
+.aanel .aanel-kicker { font: 500 11px/14px var(--al-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--al-text-2); }
+.aanel .aanel-titulo { margin-top: 4px; font: 600 30px/1.05 var(--al-display); letter-spacing: -0.01em; color: var(--al-text); }
+.aanel .aanel-nota {
+  font: 400 16px/1.2 var(--al-hand);
+  color: var(--al-gold-light);
+  transform: rotate(-2deg);
+  text-align: right;
+  max-width: 220px;
+}
+
+/* Campos (conjurador) */
+.aanel .aanel-conjurador {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 8px 12px;
+  align-items: end;
+  margin: 0;
+  padding: 8px 12px 12px;
+  background: rgba(28, 22, 48, 0.85);
+  border: 1.5px solid var(--al-border);
+  border-radius: 8px;
+}
+.aanel .aanel-conjurador legend {
+  padding: 0 6px;
+  font: 500 10.5px/1 var(--al-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--al-gold);
+}
+.aanel .aanel-conjurador label { display: flex; flex-direction: column; gap: 3px; }
+.aanel .aanel-conjurador label > span { font: 500 9.5px/1 var(--al-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--al-text-2); }
+.aanel input[type="number"],
+.aanel input[type="search"],
+.aanel select {
+  height: 30px;
+  background: var(--al-bg-deep);
+  border: 1.5px solid var(--al-border);
+  border-radius: 4px;
+  color: var(--al-text);
+  font: 400 13px var(--al-sans);
+}
+.aanel input:focus, .aanel select:focus { border-color: var(--al-violet-light); box-shadow: 0 0 0 2px var(--al-violet-muted); outline: none; }
+.aanel .aanel-conjurador input[type="number"] { width: 58px; text-align: center; font-family: var(--al-mono); }
+.aanel .aanel-conjurador select[name="atributo"] { width: 74px; }
+
+/* Busca e filtros */
+.aanel .aanel-filtros { display: flex; flex-direction: column; gap: 8px; flex: none; }
+.aanel .aanel-busca { position: relative; }
+.aanel .aanel-busca i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--al-text-off); font-size: 12px; }
+.aanel .aanel-busca input { width: 100%; height: 34px; padding-left: 32px; }
+.aanel .aanel-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.aanel .aanel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: 26px;
+  padding: 0 11px;
+  border: 1.5px dashed var(--al-border-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--al-text-2);
+  font: 500 10.5px/1 var(--al-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: none;
+  flex: none;
+}
+.aanel .aanel-chip:hover { color: var(--al-text); border-color: var(--al-text-2); box-shadow: none; }
+.aanel .aanel-chip.ativo { border-style: solid; border-color: var(--al-violet-light); color: var(--al-violet-light); background: var(--al-violet-muted); }
+.aanel .aanel-soficha { margin-left: auto; }
+.aanel .aanel-soficha input { margin: 0; width: 12px; height: 12px; accent-color: var(--al-violet); }
+
+/* Lista de magias */
+.aanel .aanel-lista {
+  flex: 1;
+  min-height: 120px;
+  overflow-y: auto;
+  padding: 4px;
+  background: rgba(12, 10, 18, 0.72);
+  border: 1.5px solid var(--al-border);
+  border-radius: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--al-border-strong) transparent;
+}
+.aanel .aanel-lista li[data-uuid] {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  grid-template-areas: "img nome circulo" "img meta circulo";
+  column-gap: 10px;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  border-bottom: 1px dashed rgba(58, 48, 88, 0.6);
+}
+.aanel .aanel-lista li img { grid-area: img; width: 30px; height: 30px; border: none; border-radius: 4px; }
+.aanel .aanel-lista li .nome { grid-area: nome; font: 600 13.5px/1.2 var(--al-sans); color: var(--al-text); }
+.aanel .aanel-lista li .meta { grid-area: meta; font: 400 11px/1.3 var(--al-sans); color: var(--al-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aanel .aanel-lista li .fonte { color: var(--al-text-off); }
+.aanel .aanel-circulo {
+  grid-area: circulo;
+  width: 26px; height: 26px;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--al-gold);
+  border-radius: 50%;
+  color: var(--al-gold);
+  font: 500 12px/1 var(--al-mono);
+}
+.aanel .aanel-lista li[data-uuid]:hover { background: var(--al-bg-overlay); }
+.aanel .aanel-lista li.escolhida { background: var(--al-violet-muted); box-shadow: inset 2px 0 0 var(--al-violet); }
+.aanel .aanel-lista li.escolhida .nome { color: var(--al-violet-light); }
+.aanel .aanel-lista li.escolhida .aanel-circulo { background: var(--al-gold); color: var(--al-bg-deep); }
+.aanel .aanel-lista li.bloqueada { opacity: 0.35; cursor: not-allowed; }
+.aanel .aanel-lista li.aanel-mais { display: block; padding: 10px; text-align: center; font: 400 15px var(--al-hand); color: var(--al-text-off); }
+
+/* Rodapé */
+.aanel .aanel-rodape {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--al-border);
+}
+.aanel .aanel-escolhida { flex: 1; min-width: 0; font: 600 17px/1.2 var(--al-display); color: var(--al-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aanel .aanel-nivel-guardar { display: flex; align-items: center; gap: 6px; white-space: nowrap; font: 500 10.5px var(--al-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--al-text-2); }
+.aanel .aanel-nivel-guardar select { width: auto; }
+.aanel .aanel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  height: 34px;
+  padding: 0 16px;
+  background: var(--al-violet);
+  border: 1.5px solid var(--al-violet);
+  border-radius: 2px;
+  color: #fff;
+  font: 500 11px/1 var(--al-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: none;
+}
+.aanel .aanel-btn:hover:not(:disabled) { filter: brightness(1.15); box-shadow: 0 0 10px rgba(124, 77, 219, 0.45); }
+.aanel .aanel-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------- Assinatura Arcano Lab + Patreon ---------- */
+.aanel .aanel-assinatura { display: flex; flex-direction: column; gap: 8px; }
+.aanel .aanel-assinatura-marca { display: flex; align-items: center; gap: 8px; line-height: 1.15; }
+.aanel .aanel-assinatura-marca img { width: 28px; height: 28px; border: none; flex: none; }
+.aanel .aanel-assinatura-marca strong { display: block; font: 600 14px/1.1 var(--al-display); color: var(--al-text); }
+.aanel .aanel-assinatura-marca strong em { color: var(--al-gold); }
+.aanel .aanel-assinatura-marca span { display: block; font: 500 9.5px/1.3 var(--al-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--al-text-2); }
+.aanel .aanel-assinatura-nota { font: 400 14px/1.2 var(--al-hand); color: var(--al-gold-light); transform: rotate(-1.5deg); }
+.aanel .aanel-patreon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 2px;
+  background: #ff424d;
+  color: #fff;
+  font: 500 11px/1 var(--al-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.aanel .aanel-patreon:hover { filter: brightness(1.08); color: #fff; text-shadow: none; text-decoration: none; box-shadow: 0 0 10px rgba(255, 66, 77, 0.45); }
+
+/* Nas Configurações do Jogo: cartão escuro do Lab */
+.aanel.aanel-cfg-assinatura {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--al-bg-deep);
+  border: 1.5px dashed var(--al-border-strong);
+  border-radius: 8px;
+}
+.aanel.aanel-cfg-assinatura .aanel-assinatura { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+/* ==================================================================
+   Configurar item (mestre)
+   ================================================================== */
+.application.aanel-config .window-content { background: var(--al-bg-base); color: var(--al-text); }
+.aanel-config .aanel-config-corpo { display: flex; flex-direction: column; gap: 10px; font: 400 13px/1.4 var(--al-sans); }
+.aanel-config .aanel-config-corpo p { color: var(--al-text-2); }
+.aanel-config .aanel-config-corpo .form-group label { font: 500 10.5px/1.3 var(--al-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--al-text-2); }
+
+/* ==================================================================
+   Seção do anel na ficha
+   ================================================================== */
+.aanel-secao.items-section > .items-header {
+  background: linear-gradient(90deg, #2a1d4a, #1c1630 70%);
+  border-bottom: 1.5px dashed var(--al-gold);
+}
+.aanel-secao.items-section > .items-header .item-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--al-gold-light);
+  font-family: var(--al-display);
+  font-weight: 600;
+}
+.aanel-secao.items-section > .items-header .item-name::before {
+  content: "";
+  width: 18px; height: 18px;
+  flex: none;
+  background: url("../assets/arcanolab.svg") center / contain no-repeat;
+}
+.aanel-secao.items-section > .items-header .item-header { color: rgba(236, 232, 245, 0.7); }
+.aanel-secao .aanel-abrir {
+  color: var(--al-gold);
+  border: 1.5px solid var(--al-gold);
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  display: grid; place-items: center;
+  font-size: 10px;
+}
+.aanel-secao .aanel-abrir:hover { background: var(--al-gold); color: #1c1530; }
+.aanel-secao .aanel-pips-ficha .pip { pointer-events: none; }
+.aanel-secao .aanel-vazio-ficha {
+  margin: 0;
+  padding: 8px 14px 12px;
+  font: 400 15px/1.3 var(--al-hand);
+  color: #8f84b3;
+}
