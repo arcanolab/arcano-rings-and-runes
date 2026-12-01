@@ -10,9 +10,9 @@ Store a spell in the ring, keep the original caster's DC and attack bonus with i
 
 ## Video
 
-[![Watch the full demo (1:44)](docs/video-thumb.jpg)](docs/demo.mp4)
+[![Watch the full demo on YouTube (1:44)](docs/video-thumb.jpg)](https://www.youtube.com/watch?v=1m5_GnioqVc)
 
-Real Foundry footage: storing spells, casting them, storing a spell above its level, discarding, and setting up any item as a spell-storing item. [Download the video (MP4, 720p)](docs/demo.mp4).
+▶️ [Watch on YouTube](https://www.youtube.com/watch?v=1m5_GnioqVc): real Foundry footage of storing spells, casting them, storing a spell above its level, discarding, and setting up any item as a spell-storing item.
 
 ## Why
 
