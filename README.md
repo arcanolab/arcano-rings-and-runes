@@ -1,18 +1,14 @@
 # Arcano Rings & Runes
 
-![Arcano Rings & Runes](docs/cover.jpg)
+[![Watch the full demo on YouTube (1:44)](docs/video-thumb.jpg)](https://www.youtube.com/watch?v=1m5_GnioqVc)
+
+▶️ [Watch the demo on YouTube](https://www.youtube.com/watch?v=1m5_GnioqVc): real Foundry footage of storing spells, casting them, storing a spell above its level, discarding, and setting up any item as a spell-storing item.
 
 **The Ring of Spell Storing, done right.** A free module for **D&D 5e (5.3+)** on **Foundry VTT v14**, by [Arcano Lab](https://www.patreon.com/arcanolab).
 
 Store a spell in the ring, keep the original caster's DC and attack bonus with it, and cast it later from the sheet. No spell slot is spent, and the spell leaves the ring once it's cast.
 
 ![Casting a stored Fireball: the card keeps DC 15, the damage rolls, and the ring frees the space](docs/demo-cast.gif)
-
-## Video
-
-[![Watch the full demo on YouTube (1:44)](docs/video-thumb.jpg)](https://www.youtube.com/watch?v=1m5_GnioqVc)
-
-▶️ [Watch on YouTube](https://www.youtube.com/watch?v=1m5_GnioqVc): real Foundry footage of storing spells, casting them, storing a spell above its level, discarding, and setting up any item as a spell-storing item.
 
 ## Why
 
