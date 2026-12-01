@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.0
+- Stable release. Same features as 0.2.0, now documented with a demo video and screenshots on the project page.
+
 ## 0.2.0
 - First public release of Arcano Rings & Runes.
 - Spell storing for the Ring of Spell Storing (SRD 2014, 2024 and Dungeon Master's Guide versions) and the Shield Guardian's Spell Storing.
