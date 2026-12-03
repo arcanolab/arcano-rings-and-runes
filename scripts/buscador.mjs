@@ -106,6 +106,10 @@ export class Buscador extends ApplicationV2 {
 
   /** Abre (ou traz para frente) o buscador de um anel. */
   static abrir(anel, opcoes = {}) {
+    if ( !nucleo.podeMexer(anel) ) {
+      ui.notifications.warn(t(anel?.isOwner ? "Aviso.SoMestre" : "Aviso.SemPermissao"));
+      return null;
+    }
     const id = `aanel-buscador-${anel.uuid.replaceAll(".", "-")}`;
     const aberto = foundry.applications.instances.get(id);
     if ( aberto ) {

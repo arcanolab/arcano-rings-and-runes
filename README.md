@@ -78,6 +78,7 @@ Then enable **Arcano Rings & Runes** in your world.
 
 - Foundry VTT **v14**
 - D&D 5e system **5.3.0** or newer
+- [Arcano Lab Hub](https://github.com/arcanolab/arcano-hub): installed automatically with this module (news, updates and the Arcano Lab button)
 - Optional: Dice So Nice shows the 3D dice when you roll the stored spell's damage.
 
 ## How it works
@@ -87,6 +88,7 @@ Each stored spell is a native dnd5e **Cast** activity on the item, with the orig
 ## Settings
 
 - **Module language:** follow Foundry, English or Português (Brasil). Set per user.
+- **Only the GM manages the ring** (world setting, off by default): when on, only the GM can store spells, discard them or open the ring's spell window. Players still cast the stored spells from their sheet as usual.
 
 ## For developers
 

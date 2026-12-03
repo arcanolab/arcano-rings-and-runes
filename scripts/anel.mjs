@@ -115,6 +115,19 @@ export function livre(item) {
 /** O anel está ativo para conjurar (sintonizado, quando exige)? */
 export const disponivel = item => item.system.magicAvailable !== false;
 
+/**
+ * Quem pode mexer no conteúdo do anel (guardar, descartar, abrir o buscador).
+ * Precisa ser dono do item; com a configuração "só o mestre" ligada, só o mestre.
+ * Conjurar uma magia guardada continua liberado para o dono.
+ */
+export function podeMexer(anel) {
+  if ( !anel?.isOwner ) return false;
+  if ( game.user.isGM ) return true;
+  let soMestre = false;
+  try { soMestre = game.settings.get(ID, "somenteMestre"); } catch(e) { /* configuração ainda não registrada */ }
+  return !soMestre;
+}
+
 /** Anel e atividade de origem de uma magia da ficha, se ela veio de um anel. */
 export function origemDe(spell) {
   const atividade = spell?.getFlag?.("dnd5e", "cachedFor") ? spell.system.linkedActivity : null;
@@ -150,6 +163,7 @@ export function dadosConjurador(actor) {
  */
 export async function guardar(anel, {uuid, nivel, cd, ataque, atributo = "", conjurador = ""}) {
   if ( !anel?.isOwner ) throw new Error(t("Aviso.SemPermissao"));
+  if ( !podeMexer(anel) ) throw new Error(t("Aviso.SoMestre"));
   const spell = await fromUuid(uuid);
   if ( spell?.type !== "spell" ) throw new Error(t("Aviso.NaoEMagia"));
   const {nivelMax} = configDe(anel);
@@ -204,7 +218,10 @@ async function apagarAtividade(anel, id) {
 
 /** Tira uma magia do anel sem conjurar. */
 export async function descartar(anel, id) {
-  if ( !anel?.isOwner ) return;
+  if ( !podeMexer(anel) ) {
+    if ( anel?.isOwner ) ui.notifications.warn(t("Aviso.SoMestre"));
+    return;
+  }
   await apagarAtividade(anel, id);
 }
 

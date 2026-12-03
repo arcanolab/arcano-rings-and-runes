@@ -39,14 +39,17 @@
       "SemEspaco": "Não cabe: o anel tem só {livre} nível(is) livre(s).",
       "Guardada": "{magia} guardada em {anel}.",
       "Gasta": "{magia} foi gasta e saiu de {anel}.",
-      "Cheio": "Este item já guarda {n} magia(s), o máximo."
+      "Cheio": "Este item já guarda {n} magia(s), o máximo.",
+      "SoMestre": "Só o mestre pode mexer nas magias guardadas deste item."
     },
     "Idioma": {
       "auto": "Seguir o Foundry"
     },
     "Config": {
       "Idioma": "Idioma do módulo",
-      "IdiomaDica": "Idioma das janelas, mensagens e configurações deste módulo. \"Seguir o Foundry\" usa o idioma do Foundry."
+      "IdiomaDica": "Idioma das janelas, mensagens e configurações deste módulo. \"Seguir o Foundry\" usa o idioma do Foundry.",
+      "SomenteMestre": "Só o mestre mexe no anel",
+      "SomenteMestreDica": "Ligado: só o mestre guarda, descarta ou abre a janela de magias do anel. Os jogadores continuam conjurando as magias guardadas pela ficha."
     },
     "NoAnel": "Guardadas no item",
     "LivresDe": "de {total} círculos livres",
@@ -68,6 +71,7 @@
       "cta": "Apoie no Patreon",
       "by": "por Arcano Lab"
     },
-    "CirculoCurto": "{n}º"
+    "CirculoCurto": "{n}º",
+    "NadaGuardadoSoMestre": "Nenhuma magia guardada. Peça ao mestre para guardar uma."
   }
 }

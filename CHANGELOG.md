@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+- New world setting **Only the GM manages the ring**: when on, only the GM can store, discard or open the ring's spell window; players can still cast the stored spells from their sheet.
+- Arcano Lab Hub is now installed together with the module.
+
 ## 1.0.0
 - Stable release. Same features as 0.2.0, now documented with a demo video and screenshots on the project page.
 

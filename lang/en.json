@@ -39,14 +39,17 @@
       "SemEspaco": "Doesn't fit: the ring has only {livre} level(s) free.",
       "Guardada": "{magia} stored in {anel}.",
       "Gasta": "{magia} was cast and left {anel}.",
-      "Cheio": "This item already holds {n} spell(s), the maximum."
+      "Cheio": "This item already holds {n} spell(s), the maximum.",
+      "SoMestre": "Only the GM can manage the spells stored in this item."
     },
     "Idioma": {
       "auto": "Follow Foundry"
     },
     "Config": {
       "Idioma": "Module language",
-      "IdiomaDica": "Language for this module's windows, messages and settings. \"Follow Foundry\" uses Foundry's language."
+      "IdiomaDica": "Language for this module's windows, messages and settings. \"Follow Foundry\" uses Foundry's language.",
+      "SomenteMestre": "Only the GM manages the ring",
+      "SomenteMestreDica": "When on, only the GM can store, discard or open the ring's spell window. Players can still cast the stored spells from their sheet."
     },
     "NoAnel": "Stored in this item",
     "LivresDe": "of {total} levels free",
@@ -68,6 +71,7 @@
       "cta": "Support on Patreon",
       "by": "by Arcano Lab"
     },
-    "CirculoCurto": "Lv {n}"
+    "CirculoCurto": "Lv {n}",
+    "NadaGuardadoSoMestre": "No spells stored. Ask the GM to store one."
   }
 }

@@ -97,7 +97,7 @@ function aoDesenharFicha(ficha, elemento) {
     }
     cabecalho?.insertAdjacentElement("afterend", pips);
 
-    if ( anel.isOwner ) {
+    if ( nucleo.podeMexer(anel) ) {
       const botao = document.createElement("button");
       Object.assign(botao, {type: "button", className: "unbutton config-button aanel-abrir always-interactive"});
       botao.ariaLabel = t("Armazenar");
@@ -122,7 +122,8 @@ function aoDesenharFicha(ficha, elemento) {
     if ( !secao.querySelector(".item-list > *, .item-list li, [data-item-id]") ) {
       const vazio = document.createElement("p");
       vazio.className = "aanel-vazio-ficha";
-      vazio.textContent = nucleo.disponivel(anel) ? t("NadaGuardadoFicha") : t("SintonizeDica");
+      vazio.textContent = !nucleo.disponivel(anel) ? t("SintonizeDica")
+        : nucleo.podeMexer(anel) ? t("NadaGuardadoFicha") : t("NadaGuardadoSoMestre");
       secao.append(vazio);
     }
   }
@@ -139,7 +140,7 @@ function aoMenuDoItem(item, opcoes) {
     opcoes.push({
       name: t("Descartar"),
       icon: '<i class="fa-solid fa-ring fa-fw"></i>',
-      condition: () => origem.anel.isOwner,
+      condition: () => nucleo.podeMexer(origem.anel),
       callback: () => nucleo.descartar(origem.anel, origem.atividade.id),
       group: "action"
     });
@@ -150,7 +151,7 @@ function aoMenuDoItem(item, opcoes) {
     opcoes.push({
       name: t("Armazenar"),
       icon: '<i class="fa-solid fa-ring fa-fw"></i>',
-      condition: () => item.isOwner && item.isEmbedded,
+      condition: () => item.isEmbedded && nucleo.podeMexer(item),
       callback: () => Buscador.abrir(item),
       group: "action"
     });
@@ -228,6 +229,17 @@ Hooks.once("init", () => {
     default: "auto",
     choices: nucleo.IDIOMAS,
     requiresReload: true
+  });
+  game.settings.register(ID, "somenteMestre", {
+    name: "AANEL.Config.SomenteMestre",
+    hint: "AANEL.Config.SomenteMestreDica",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    // a ficha aberta redesenha para mostrar ou esconder o botão + na hora
+    onChange: () => Object.values(ui.windows ?? {}).concat([...foundry.applications.instances.values()])
+      .forEach(app => { if ( app.actor && app.rendered ) app.render(); })
   });
 
   game.modules.get(ID).api = {
